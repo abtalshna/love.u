@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* هنا بنظبط شكل الصفحة والوانها */
+        body {
+            background-color: #ffe6e9; /* لون الخلفية بينك فاتح */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff4d6d; /* لون الكلام */
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #main-image {
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        /* ستايل زرار الموافقة */
+        #yes-btn {
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        /* ستايل زرار الرفض */
+        #no-btn {
+            background-color: #dc3545;
+            color: white;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="question">Will you be my Valentine?</h1>
+        
+        <img id="main-image" src="https://media.tenor.com/f1xnRxTRxLAAAAAi/bear-cry-sad.gif" alt="Cute Bear">
+
+        <div class="buttons">
+            <button id="yes-btn" class="btn" onclick="handleYes()">Yes</button>
+            <button id="no-btn" class="btn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // حط رقمك هنا بالصيغة الدولية من غير علامة + عشان يجيلك الرسالة
+        const yourPhoneNumber = "491739388766"; 
+        
+        // الجمل اللي بتظهر لما تدوس على No
+        const noTexts = [
+            "Are you sure?", 
+            "Really sure??", 
+            "Think again!", 
+            "Last chance!", 
+            "Surely not?", 
+            "You might regret this!", 
+            "Don't be so cold!", 
+            "Change of heart?", 
+            "Is that your final answer?", 
+            "You're breaking my heart ;("
+        ];
+
+        let noClickCount = 0;
+        let yesButtonSize = 1.2;
+
+        // الدالة اللي بتشتغل لما تدوس No
+        function handleNo() {
+            // 1. بنغير الكلام اللي جوه الزرار
+            const noBtn = document.getElementById("no-btn");
+            if (noClickCount < noTexts.length) {
+                noBtn.innerText = noTexts[noClickCount];
+            } else {
+                noBtn.innerText = noTexts[noTexts.length - 1];
+            }
+
+            // 2. بنكبر زرار الـ Yes عشان تضطر تدوس عليه في الآخر
+            const yesBtn = document.getElementById("yes-btn");
+            yesButtonSize += 0.4;
+            yesBtn.style.fontSize = `${yesButtonSize}rem`;
+            yesBtn.style.padding = `${15 * yesButtonSize}px ${30 * yesButtonSize}px`;
+
+            noClickCount++;
+        }
+
+        // الدالة اللي بتشتغل لما تدوس Yes
+        function handleYes() {
+            // 1. بنغير العنوان
+            document.getElementById("question").innerText = "Yay! See you soon!";
+
+            // 2. بنغير الصورة لصورة احتفال
+            document.getElementById("main-image").src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+
+            // 3. بنخفي الزراير خالص
+            document.querySelector(".buttons").style.display = "none";
+
+            // 4. بنشغل حركة الصواريخ والاحتفال (الكونفيتي)
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // 5. بنفتح واتساب وبنبعت رسالة للموبايل اللي حددناه فوق
+            setTimeout(() => {
+                const message = "Yes! I will be your Valentine! ❤️";
+                const whatsappUrl = `https://wa.me/${yourPhoneNumber}?text=${encodeURIComponent(message)}`;
+                window.location.href = whatsappUrl;
+            }, 1000); 
+        }
+    </script>
+
+</body>
+</html>
